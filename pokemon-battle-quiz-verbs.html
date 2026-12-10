@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Quiz: Verbs</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --cream:#FEFCF8;
+    --ink:#1C1610;
+    --espresso:#4C3D37;
+    --rose:#D8A490;
+    --amber:#E0B15A;
+    --forest:#40574B;
+    --soft:#F7F1E8;
+    --line:rgba(28,22,16,.14);
+    --bad:#B5683F;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+    -webkit-text-size-adjust:100%;
+    padding:14px 12px 26px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header.top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:0 0 12px;
+  }
+  h1{
+    font-size:clamp(1.25rem,4.6vw,1.6rem);
+    line-height:1.15;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .kicker{
+    display:block;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin-bottom:3px;
+  }
+  .iconbtn{
+    flex:0 0 auto;
+    width:44px;height:44px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--soft);
+    color:var(--espresso);
+    font-size:18px;
+    cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .iconbtn:active{transform:scale(.95)}
+
+  /* ARENA */
+  .arena{
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:end;
+    gap:8px;
+    background:linear-gradient(160deg,#FBF6EE 0%,#F4EADF 100%);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:14px 12px 16px;
+    margin-bottom:12px;
+  }
+  .fighter{text-align:center;min-width:0}
+  .sprite{
+    font-size:clamp(38px,11vw,54px);
+    line-height:1.1;
+    display:block;
+    transition:transform .18s ease;
+  }
+  .fname{
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.02em;
+    margin-top:4px;
+    color:var(--espresso);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .ftype{
+    font-size:.66rem;
+    color:#8A7A6E;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+  .hp{
+    height:9px;
+    border-radius:99px;
+    background:rgba(28,22,16,.1);
+    overflow:hidden;
+    margin:7px 2px 0;
+  }
+  .hp > i{
+    display:block;
+    height:100%;
+    border-radius:99px;
+    background:var(--forest);
+    transition:width .45s ease;
+  }
+  .rival .hp > i{background:var(--bad)}
+  .vs{
+    font-size:.7rem;
+    font-weight:800;
+    letter-spacing:.1em;
+    color:#A4927F;
+    padding-bottom:26px;
+  }
+  .ball{
+    position:absolute;
+    left:18%;top:52%;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:linear-gradient(180deg,var(--rose) 0 48%,var(--ink) 48% 56%,var(--cream) 56% 100%);
+    border:2px solid var(--ink);
+    opacity:0;
+    pointer-events:none;
+  }
+  .ball::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    margin:auto;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--cream);
+    border:1.5px solid var(--ink);
+  }
+  .ball.fly{animation:fly .62s ease-out}
+  @keyframes fly{
+    0%{left:16%;top:54%;opacity:0;transform:scale(.5) rotate(0)}
+    18%{opacity:1}
+    100%{left:70%;top:30%;opacity:0;transform:scale(1.3) rotate(220deg)}
+  }
+  .me.acting .sprite{animation:lunge .55s ease}
+  @keyframes lunge{
+    0%,100%{transform:translateX(0) scale(1)}
+    40%{transform:translateX(18px) scale(1.14)}
+    62%{transform:translateX(14px) scale(1.05)}
+  }
+  .rival.hit .sprite{animation:hit .5s ease}
+  @keyframes hit{
+    0%,100%{transform:translateX(0);filter:none}
+    20%{transform:translateX(-9px) rotate(5deg);filter:brightness(1.7)}
+    55%{transform:translateX(7px) rotate(-4deg);filter:brightness(1.4)}
+    80%{transform:translateX(-3px);filter:none}
+  }
+  .me.hurt .sprite{animation:hit .5s ease}
+  .pop{
+    position:absolute;
+    left:50%;top:24%;
+    transform:translateX(-50%);
+    font-size:1.1rem;
+    font-weight:800;
+    color:var(--bad);
+    opacity:0;
+    pointer-events:none;
+  }
+  .pop.up{animation:pop .9s ease}
+  @keyframes pop{
+    0%{opacity:0;transform:translate(-50%,10px)}
+    25%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-26px)}
+  }
+
+  /* CARD */
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:16px 14px 14px;
+  }
+  .qrow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:#8A7A6E;
+    margin-bottom:10px;
+  }
+  .dots{display:flex;gap:4px}
+  .dots i{
+    width:7px;height:7px;border-radius:50%;
+    background:rgba(28,22,16,.14);
+    display:block;
+  }
+  .dots i.ok{background:var(--forest)}
+  .dots i.no{background:var(--rose)}
+  .dots i.now{background:var(--amber);transform:scale(1.25)}
+  .sentence{
+    font-size:clamp(1.02rem,3.9vw,1.16rem);
+    line-height:1.55;
+    margin:0 0 14px;
+    font-weight:500;
+  }
+  .sentence b{
+    display:inline-block;
+    min-width:72px;
+    height:1.15em;
+    vertical-align:-.16em;
+    background:rgba(224,177,90,.14);
+    border-bottom:2.5px solid var(--amber);
+    border-radius:4px 4px 0 0;
+  }
+  .options{display:grid;gap:9px}
+  .opt{
+    width:100%;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    padding:12px 14px;
+    font-size:1rem;
+    font-family:inherit;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--soft);
+    border:1.5px solid transparent;
+    border-radius:14px;
+    cursor:pointer;
+    transition:transform .08s ease,border-color .15s ease,background .15s ease;
+  }
+  .opt .tag{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    font-size:.78rem;
+    font-weight:800;
+    color:var(--espresso);
+  }
+  .opt:active{transform:scale(.985)}
+  .opt.correct{background:#E8F0EA;border-color:var(--forest)}
+  .opt.correct .tag{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .opt.wrong{background:#FAEDE7;border-color:var(--rose)}
+  .opt.wrong .tag{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .opt[disabled]{cursor:default}
+  .opt:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  .feedback{
+    margin-top:12px;
+    min-height:52px;
+    font-size:.9rem;
+    line-height:1.45;
+    border-radius:12px;
+    padding:0;
+    color:var(--espresso);
+  }
+  .feedback.show{
+    padding:10px 12px;
+    background:var(--soft);
+    border-left:4px solid var(--amber);
+  }
+  .feedback .fbhead{
+    display:block;
+    font-weight:800;
+    font-size:.82rem;
+    letter-spacing:.02em;
+    margin-bottom:2px;
+  }
+  .feedback.ok .fbhead{color:var(--forest)}
+  .feedback.no .fbhead{color:var(--bad)}
+
+  .hud{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:14px;
+    font-size:.8rem;
+    color:#8A7A6E;
+  }
+  .hud b{color:var(--ink)}
+
+  /* OVERLAY */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(28,22,16,.55);
+    backdrop-filter:blur(3px);
+    display:grid;
+    place-items:center;
+    padding:18px;
+    z-index:30;
+  }
+  .overlay.hide{display:none}
+  .panel{
+    background:var(--cream);
+    border-radius:22px;
+    padding:22px 18px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 22px 48px rgba(28,22,16,.28);
+  }
+  .panel h2{
+    font-size:1.2rem;
+    margin:0 0 4px;
+    letter-spacing:-.01em;
+  }
+  .panel p{
+    font-size:.9rem;
+    color:var(--espresso);
+    margin:0 0 16px;
+  }
+  .partners{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-bottom:6px;
+  }
+  .partner{
+    min-height:82px;
+    border-radius:16px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    cursor:pointer;
+    font-family:inherit;
+    color:var(--ink);
+    padding:10px 6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    transition:transform .1s ease,border-color .15s ease;
+  }
+  .partner:active{transform:scale(.97)}
+  .partner .em{font-size:28px;line-height:1}
+  .partner .nm{font-size:.82rem;font-weight:700}
+  .partner .tp{font-size:.66rem;color:#8A7A6E;text-transform:uppercase;letter-spacing:.07em}
+  .partner:hover{border-color:var(--rose)}
+  .bigbtn{
+    width:100%;
+    min-height:54px;
+    margin-top:14px;
+    border:none;
+    border-radius:14px;
+    background:var(--ink);
+    color:var(--cream);
+    font-size:1rem;
+    font-weight:700;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .bigbtn:active{transform:scale(.985)}
+  .medal{font-size:46px;line-height:1;margin-bottom:6px}
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin:12px 0 4px;
+    font-size:.84rem;
+    color:#8A7A6E;
+  }
+  .stats b{display:block;font-size:1.25rem;color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="kicker">Unit 4 action</span>Battle Quiz: Verbs</h1>
+    <button class="iconbtn" id="sound" type="button" aria-label="Turn sound on or off">🔊</button>
+  </header>
+
+  <section class="arena">
+    <div class="fighter me" id="meBox">
+      <span class="sprite" id="meSprite">❔</span>
+      <div class="fname" id="meName">Empty slot</div>
+      <div class="ftype" id="meType">choose a partner</div>
+      <div class="hp"><i id="meHp" style="width:100%"></i></div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="fighter rival" id="rivalBox">
+      <span class="sprite" id="rivalSprite">🐉</span>
+      <div class="fname">Rival Draco</div>
+      <div class="ftype">Dragon</div>
+      <div class="hp"><i id="rivalHp" style="width:100%"></i></div>
+    </div>
+    <b class="ball" id="ball" aria-hidden="true"></b>
+    <b class="pop" id="pop" aria-hidden="true">-15</b>
+  </section>
+
+  <section class="card">
+    <div class="qrow">
+      <span id="qcount">Question 1 of 10</span>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+    <p class="sentence" id="sentence">Press Start and choose your partner.</p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+  </section>
+
+  <div class="hud">
+    <span>Correct: <b id="hudScore">0</b></span>
+    <span>Best streak: <b id="hudStreak">0</b></span>
+    <span>Your HP: <b id="hudHp">100</b></span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      q: "I ___ a Charmander in the forest last week.",
+      options: ["saw", "have seen", "see"],
+      answer: 0,
+      why: "Last week is finished time, so we use the Simple Past: saw."
+    },
+    {
+      q: "She has ___ seen a gym battle. This is her first time.",
+      options: ["never", "ever", "yet"],
+      answer: 0,
+      why: "never means not in her life, before now. have or has plus never."
+    },
+    {
+      q: "Did you ___ your new Pokeball yesterday?",
+      options: ["bought", "buy", "buying"],
+      answer: 1,
+      why: "After did the verb stays in the base form: buy."
+    },
+    {
+      q: "They ___ watch the final battle tomorrow. The tickets are already bought.",
+      options: ["will", "is going to", "are going to"],
+      answer: 2,
+      why: "The plan is ready and the tickets are bought, so we use be going to. They are going to."
+    },
+    {
+      q: "He has not finished his homework ___.",
+      options: ["yet", "already", "ago"],
+      answer: 0,
+      why: "yet goes at the end of a negative sentence with the Present Perfect."
+    },
+    {
+      q: "I have lived in this city ___ 2019.",
+      options: ["for", "since", "ago"],
+      answer: 1,
+      why: "since marks the point when something started. for marks a length of time."
+    },
+    {
+      q: "I think Pikachu ___ win the next battle. Nobody is sure.",
+      options: ["will", "is going to", "has won"],
+      answer: 0,
+      why: "This is an opinion about the future with no plan, so we use will."
+    },
+    {
+      q: "My brother ___ a trainer next year. He has already registered.",
+      options: ["will become", "became", "is going to become"],
+      answer: 2,
+      why: "He has already registered, so it is a plan: is going to become."
+    },
+    {
+      q: "We ___ see the final battle on TV last Saturday.",
+      options: ["did not", "have not", "do not"],
+      answer: 0,
+      why: "Last Saturday is finished time. The negative Simple Past is did not."
+    },
+    {
+      q: "He caught a Golem two weeks ___.",
+      options: ["since", "ago", "yet"],
+      answer: 1,
+      why: "ago comes after the time expression: two weeks ago."
+    }
+  ];
+
+  var PARTNERS = [
+    {name:"Eevee", emoji:"🦊", type:"Normal"},
+    {name:"Charmander", emoji:"🦎", type:"Fire"},
+    {name:"Pikachu", emoji:"⚡", type:"Electric"},
+    {name:"Squirtle", emoji:"🐢", type:"Water"}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var overlay   = $("overlay");
+  var panel     = $("panel");
+  var meBox     = $("meBox");
+  var rivalBox  = $("rivalBox");
+  var meSprite  = $("meSprite");
+  var meName    = $("meName");
+  var meType    = $("meType");
+  var meHp      = $("meHp");
+  var rivalHp   = $("rivalHp");
+  var ball      = $("ball");
+  var pop       = $("pop");
+  var sentence  = $("sentence");
+  var optionsEl = $("options");
+  var feedback  = $("feedback");
+  var dotsEl    = $("dots");
+  var qcount    = $("qcount");
+  var hudScore  = $("hudScore");
+  var hudStreak = $("hudStreak");
+  var hudHp     = $("hudHp");
+  var soundBtn  = $("sound");
+
+  var state = {
+    index: 0,
+    score: 0,
+    streak: 0,
+    best: 0,
+    hp: 100,
+    rivalHP: 100,
+    locked: true,
+    started: false,
+    history: [],
+    sound: true
+  };
+
+  var audio = null;
+  function beep(freq, dur, type, vol){
+    if (!state.sound) return;
+    try{
+      if (!audio){
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audio = new Ctx();
+      }
+      if (audio.state === "suspended") audio.resume();
+      var osc = audio.createOscillator();
+      var gain = audio.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol || 0.06, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + dur);
+    }catch(e){}
+  }
+  function sfxRight(){ beep(660,0.09,"triangle",0.07); setTimeout(function(){ beep(880,0.12,"triangle",0.06); },90); }
+  function sfxWrong(){ beep(200,0.16,"sawtooth",0.05); }
+  function sfxWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ beep(f,0.16,"triangle",0.06); }, i*130); }); }
+  function sfxLose(){ [392,330,262].forEach(function(f,i){ setTimeout(function(){ beep(f,0.2,"sine",0.06); }, i*160); }); }
+
+  function renderDots(){
+    var html = "";
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var cls = "";
+      if (i < state.history.length) cls = state.history[i] ? "ok" : "no";
+      else if (i === state.index && state.started) cls = "now";
+      html += '<i class="' + cls + '"></i>';
+    }
+    dotsEl.innerHTML = html;
+  }
+
+  function updateHud(){
+    hudScore.textContent = state.score;
+    hudStreak.textContent = state.best;
+    hudHp.textContent = state.hp;
+  }
+
+  function showStart(){
+    overlay.classList.remove("hide");
+    var inner = '<div class="medal">🎒</div>';
+    inner += '<h2>Choose your partner</h2>';
+    inner += '<p>Ten questions. A correct answer is an attack. A wrong answer and the rival hits you.</p>';
+    inner += '<div class="partners">';
+    for (var i = 0; i < PARTNERS.length; i++){
+      inner += '<button class="partner" type="button" data-p="' + i + '">' +
+        '<span class="em">' + PARTNERS[i].emoji + '</span>' +
+        '<span class="nm">' + PARTNERS[i].name + '</span>' +
+        '<span class="tp">' + PARTNERS[i].type + '</span>' +
+        '</button>';
+    }
+    inner += '</div>';
+    panel.innerHTML = inner;
+    var btns = panel.querySelectorAll(".partner");
+    for (var j = 0; j < btns.length; j++){
+      btns[j].addEventListener("click", function(e){
+        var idx = parseInt(e.currentTarget.getAttribute("data-p"), 10);
+        startGame(idx);
+      });
+    }
+  }
+
+  function startGame(p){
+    var partner = PARTNERS[p];
+    meSprite.textContent = partner.emoji;
+    meName.textContent = partner.name;
+    meType.textContent = partner.type;
+    state = {
+      index: 0, score: 0, streak: 0, best: 0,
+      hp: 100, rivalHP: 100, locked: false,
+      started: true, history: [], sound: state.sound
+    };
+    setHp("me", 100);
+    setHp("rival", 100);
+    overlay.classList.add("hide");
+    updateHud();
+    renderQuestion();
+    beep(520,0.1,"triangle",0.06);
+  }
+
+  function setHp(who, value){
+    if (who === "me"){
+      meHp.style.width = value + "%";
+      if (value <= 25) meHp.style.background = "#B5683F";
+      else meHp.style.background = "#40574B";
+    } else {
+      rivalHp.style.width = value + "%";
+      if (value <= 25) rivalHp.style.background = "#B5683F";
+      else rivalHp.style.background = "#B5683F";
+    }
+  }
+
+  function renderQuestion(){
+    var item = QUESTIONS[state.index];
+    state.locked = false;
+    qcount.textContent = "Question " + (state.index + 1) + " of " + QUESTIONS.length;
+    sentence.innerHTML = item.q.replace("___", "<b></b>");
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    optionsEl.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    item.options.forEach(function(text, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("data-i", i);
+      btn.innerHTML = '<span class="tag">' + letters[i] + '</span><span>' + text + '</span>';
+      btn.addEventListener("click", function(){ pick(i, btn); });
+      optionsEl.appendChild(btn);
+    });
+    renderDots();
+  }
+
+  function pick(choice, btn){
+    if (state.locked) return;
+    state.locked = true;
+    var item = QUESTIONS[state.index];
+    var right = choice === item.answer;
+    var all = optionsEl.querySelectorAll(".opt");
+    for (var i = 0; i < all.length; i++){
+      all[i].setAttribute("disabled", "disabled");
+      if (parseInt(all[i].getAttribute("data-i"), 10) === item.answer){
+        all[i].classList.add("correct");
+      }
+    }
+    state.history.push(right);
+
+    if (right){
+      state.score++;
+      state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+      state.rivalHP = Math.max(0, state.rivalHP - 10);
+      setHp("rival", state.rivalHP);
+      attack();
+      sfxRight();
+      feedback.className = "feedback show ok";
+      feedback.innerHTML = '<span class="fbhead">Direct hit! The rival lost 10 HP.</span>' + item.why;
+    } else {
+      state.streak = 0;
+      btn.classList.add("wrong");
+      state.hp = Math.max(0, state.hp - 15);
+      setHp("me", state.hp);
+      hurt();
+      sfxWrong();
+      feedback.className = "feedback show no";
+      feedback.innerHTML = '<span class="fbhead">The rival hit you. You lost 15 HP.</span>' + item.why;
+    }
+
+    updateHud();
+    renderDots();
+
+    if (state.hp <= 0){
+      setTimeout(function(){ finish(false); }, 1200);
+      return;
+    }
+    if (state.index >= QUESTIONS.length - 1){
+      setTimeout(function(){ finish(true); }, 1250);
+      return;
+    }
+    setTimeout(function(){
+      state.index++;
+      renderQuestion();
+    }, 1350);
+  }
+
+  function attack(){
+    ball.classList.remove("fly");
+    void ball.offsetWidth;
+    ball.classList.add("fly");
+    meBox.classList.remove("acting");
+    void meBox.offsetWidth;
+    meBox.classList.add("acting");
+    setTimeout(function(){
+      rivalBox.classList.add("hit");
+      setTimeout(function(){ rivalBox.classList.remove("hit"); }, 520);
+    }, 320);
+    setTimeout(function(){ meBox.classList.remove("acting"); }, 620);
+  }
+
+  function hurt(){
+    meBox.classList.remove("hurt");
+    void meBox.offsetWidth;
+    meBox.classList.add("hurt");
+    pop.textContent = "-15";
+    pop.classList.remove("up");
+    void pop.offsetWidth;
+    pop.classList.add("up");
+    setTimeout(function(){ meBox.classList.remove("hurt"); }, 520);
+  }
+
+  function finish(completed){
+    overlay.classList.remove("hide");
+    var won = state.hp > 0 && state.rivalHP <= 0;
+    var perfect = state.score === QUESTIONS.length;
+    var title, line, medal;
+
+    if (state.hp <= 0){
+      medal = "💤";
+      title = "Your team is tired";
+      line = "The rival won this one. Read the notes below and try again.";
+    } else if (perfect){
+      medal = "🏆";
+      title = "Perfect battle!";
+      line = "Ten attacks, ten hits. Your team is unbeaten in the Vale region.";
+    } else if (state.score >= 8){
+      medal = "🥇";
+      title = "Battle won!";
+      line = "Strong verbs. Look at the two misses and you are ready for anything.";
+    } else if (state.score >= 6){
+      medal = "🎖️";
+      title = "Battle won!";
+      line = "Good fight. Check the time words again: ago, since, for, yet.";
+    } else {
+      medal = "🎒";
+      title = "Battle lost";
+      line = "The rival was faster today. Read the explanations and play again.";
+    }
+    if (!completed && state.hp > 0){
+      title = "Battle ended";
+    }
+
+    var inner = '<div class="medal">' + medal + '</div>';
+    inner += '<h2>' + title + '</h2>';
+    inner += '<p>' + line + '</p>';
+    inner += '<div class="stats">' +
+      '<span><b>' + state.score + "/" + QUESTIONS.length + '</b>correct</span>' +
+      '<span><b>' + state.best + '</b>best streak</span>' +
+      '<span><b>' + state.hp + '</b>HP left</span>' +
+      '</div>';
+    inner += '<button class="bigbtn" type="button" id="again">Play again</button>';
+    panel.innerHTML = inner;
+    $("again").addEventListener("click", function(){
+      showStart();
+    });
+
+    if (won || state.score >= 6) sfxWin(); else sfxLose();
+  }
+
+  soundBtn.addEventListener("click", function(){
+    state.sound = !state.sound;
+    soundBtn.textContent = state.sound ? "🔊" : "🔇";
+    soundBtn.setAttribute("aria-label", state.sound ? "Turn sound off" : "Turn sound on");
+    if (state.sound) beep(600,0.08,"triangle",0.05);
+  });
+
+  showStart();
+  renderDots();
+})();
+</script>
+</body>
+</html>

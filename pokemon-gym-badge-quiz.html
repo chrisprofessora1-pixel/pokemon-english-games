@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Challenge: Final Exam Review</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --cream:#FEFCF8;
+    --ink:#1C1610;
+    --espresso:#4C3D37;
+    --rose:#D8A490;
+    --amber:#E0B15A;
+    --forest:#40574B;
+    --soft:#F6F1E9;
+    --line:rgba(28,22,16,.14);
+    --bad:#B5683F;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+    -webkit-text-size-adjust:100%;
+    padding:14px 12px 26px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+
+  header.top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  h1{
+    font-size:clamp(1.22rem,4.5vw,1.58rem);
+    line-height:1.15;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .kicker{
+    display:block;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--forest);
+    margin-bottom:3px;
+  }
+  .iconbtn{
+    flex:0 0 auto;
+    width:42px;height:42px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--soft);
+    color:var(--espresso);
+    font-size:17px;
+    cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .iconbtn:active{transform:scale(.95)}
+
+  /* TRAINER BAR */
+  .trainer{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:linear-gradient(150deg,#F9F3EA 0%,#F1E7DA 100%);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:11px 13px;
+    margin-bottom:10px;
+  }
+  .avatar{
+    flex:0 0 auto;
+    width:46px;height:46px;
+    border-radius:14px;
+    background:var(--cream);
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    font-size:23px;
+  }
+  .tinfo{min-width:0;flex:1}
+  .tname{font-size:.9rem;font-weight:800;letter-spacing:.01em}
+  .trole{font-size:.74rem;color:#8A7A6E}
+  .count{
+    flex:0 0 auto;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--espresso);
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:99px;
+    padding:6px 11px;
+    white-space:nowrap;
+  }
+
+  /* BADGE CASE */
+  .case{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:12px;
+    background:#fff;
+    margin-bottom:12px;
+  }
+  .casehead{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#8A7A6E;
+    margin-bottom:9px;
+  }
+  .casehead b{color:var(--ink);letter-spacing:.04em}
+  .badges{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+  }
+  .badge{
+    aspect-ratio:1/1;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:clamp(15px,4.4vw,21px);
+    background:var(--soft);
+    border:1.5px dashed rgba(28,22,16,.18);
+    color:rgba(28,22,16,.22);
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+  }
+  .badge.won{
+    border:1.5px solid rgba(28,22,16,.16);
+    color:#fff;
+    animation:pop .5s ease;
+    box-shadow:0 4px 10px rgba(28,22,16,.14);
+  }
+  @keyframes pop{
+    0%{transform:scale(.4) rotate(-25deg);opacity:0}
+    60%{transform:scale(1.18) rotate(6deg);opacity:1}
+    100%{transform:scale(1) rotate(0);opacity:1}
+  }
+  .legend{
+    font-size:.68rem;
+    color:#9A8B7E;
+    margin-top:8px;
+    letter-spacing:.02em;
+  }
+
+  /* CARD */
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:15px 14px 14px;
+  }
+  .qrow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:#8A7A6E;
+    margin-bottom:9px;
+  }
+  .unit{
+    color:var(--forest);
+    background:#EEF2EE;
+    border-radius:99px;
+    padding:3px 9px;
+    letter-spacing:.05em;
+  }
+  .sentence{
+    font-size:clamp(1.01rem,3.8vw,1.15rem);
+    line-height:1.55;
+    margin:0 0 14px;
+    font-weight:500;
+  }
+  .sentence b{
+    display:inline-block;
+    min-width:70px;
+    height:1.15em;
+    vertical-align:-.16em;
+    background:rgba(64,87,75,.10);
+    border-bottom:2.5px solid var(--forest);
+    border-radius:4px 4px 0 0;
+  }
+  .options{display:grid;gap:9px}
+  .opt{
+    width:100%;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    padding:12px 14px;
+    font-size:1rem;
+    font-family:inherit;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--soft);
+    border:1.5px solid transparent;
+    border-radius:14px;
+    cursor:pointer;
+    transition:transform .08s ease,border-color .15s ease,background .15s ease;
+  }
+  .opt .tag{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    font-size:.76rem;
+    font-weight:800;
+    color:var(--espresso);
+  }
+  .opt:active{transform:scale(.985)}
+  .opt.correct{background:#E8F0EA;border-color:var(--forest)}
+  .opt.correct .tag{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .opt.wrong{background:#FAEDE7;border-color:var(--rose)}
+  .opt.wrong .tag{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .opt[disabled]{cursor:default}
+  .opt:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  .feedback{
+    margin-top:12px;
+    min-height:50px;
+    font-size:.9rem;
+    line-height:1.45;
+    color:var(--espresso);
+    border-radius:12px;
+  }
+  .feedback.show{padding:10px 12px;background:var(--soft);border-left:4px solid var(--amber)}
+  .feedback .fbhead{
+    display:block;
+    font-weight:800;
+    font-size:.82rem;
+    margin-bottom:2px;
+  }
+  .feedback.ok .fbhead{color:var(--forest)}
+  .feedback.no .fbhead{color:var(--bad)}
+
+  .hud{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:13px;
+    font-size:.79rem;
+    color:#8A7A6E;
+  }
+  .hud b{color:var(--ink)}
+
+  /* OVERLAY */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(28,22,16,.55);
+    backdrop-filter:blur(3px);
+    display:grid;
+    place-items:center;
+    padding:18px;
+    z-index:30;
+  }
+  .overlay.hide{display:none}
+  .panel{
+    background:var(--cream);
+    border-radius:22px;
+    padding:22px 18px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 22px 48px rgba(28,22,16,.28);
+  }
+  .panel h2{font-size:1.18rem;margin:0 0 6px;letter-spacing:-.01em}
+  .panel p{font-size:.9rem;color:var(--espresso);margin:0 0 14px}
+  .medal{font-size:44px;line-height:1;margin-bottom:6px}
+  .panel .badges{margin:14px 0 4px}
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin:12px 0 2px;
+    font-size:.82rem;
+    color:#8A7A6E;
+  }
+  .stats b{display:block;font-size:1.22rem;color:var(--ink)}
+  .bigbtn{
+    width:100%;
+    min-height:54px;
+    margin-top:14px;
+    border:none;
+    border-radius:14px;
+    background:var(--ink);
+    color:var(--cream);
+    font-size:1rem;
+    font-weight:700;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .bigbtn:active{transform:scale(.985)}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="kicker">Vale region</span>Gym Challenge</h1>
+    <button class="iconbtn" id="sound" type="button" aria-label="Turn sound on or off">🔊</button>
+  </header>
+
+  <div class="trainer">
+    <div class="avatar">🧢</div>
+    <div class="tinfo">
+      <div class="tname">Trainer Mia</div>
+      <div class="trole" id="roleLine">Six gyms to visit. Ten questions in total.</div>
+    </div>
+    <div class="count" id="badgeCount">0 / 6 badges</div>
+  </div>
+
+  <div class="case">
+    <div class="casehead"><span>Badge case</span><b id="caseHead">Empty</b></div>
+    <div class="badges" id="badges"></div>
+    <div class="legend">Sprig, Golem, Vulcan, Coral, Gale, Volt</div>
+  </div>
+
+  <section class="card">
+    <div class="qrow">
+      <span id="qcount">Question 1 of 10</span>
+      <span class="unit" id="topic">Comparative</span>
+    </div>
+    <p class="sentence" id="sentence">Press Start to walk into the first gym.</p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+  </section>
+
+  <div class="hud">
+    <span>Correct: <b id="hudScore">0</b></span>
+    <span>Best streak: <b id="hudStreak">0</b></span>
+    <span>Mia's energy: <b id="hudEnergy">100</b></span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GYMS = [
+    {name:"Sprig",  type:"Grass",    emoji:"🌿", color:"#40574B"},
+    {name:"Golem",  type:"Rock",     emoji:"🪨", color:"#4C3D37"},
+    {name:"Vulcan", type:"Fire",     emoji:"🔥", color:"#C4703F"},
+    {name:"Coral",  type:"Water",    emoji:"💧", color:"#5B8CA3"},
+    {name:"Gale",   type:"Flying",   emoji:"🌀", color:"#8A7BB0"},
+    {name:"Volt",   type:"Electric", emoji:"⚡", color:"#D9A227"}
+  ];
+
+  var QUESTIONS = [
+    {
+      topic: "Comparative",
+      q: "Pikachu is ___ than Squirtle.",
+      options: ["faster", "fastest", "more fast"],
+      answer: 0,
+      why: "Short adjectives take er in the comparative: faster than."
+    },
+    {
+      topic: "Superlative",
+      q: "Golem is the ___ Pokemon in the region.",
+      options: ["bigger", "most big", "biggest"],
+      answer: 2,
+      why: "Big doubles the final consonant and takes est: the biggest."
+    },
+    {
+      topic: "Present Perfect",
+      q: "Mia ___ three badges since January.",
+      options: ["has won", "won", "wins"],
+      answer: 0,
+      why: "since marks the start and the action still counts now, so we use has won."
+    },
+    {
+      topic: "should",
+      q: "You look tired. You ___ rest before the final battle.",
+      options: ["should", "shouldn't", "mustn't"],
+      answer: 0,
+      why: "should gives advice. Your friend thinks rest is a good idea."
+    },
+    {
+      topic: "mustn't",
+      q: "You ___ hurt wild Pokemon. It is forbidden.",
+      options: ["don't have to", "mustn't", "should"],
+      answer: 1,
+      why: "mustn't means it is not allowed. Forbidden is a strong rule."
+    },
+    {
+      topic: "Be going to",
+      q: "They ___ travel to Vale next Saturday. The tickets are already bought.",
+      options: ["will", "went", "are going to"],
+      answer: 2,
+      why: "The plan is ready and the tickets are bought, so we use are going to."
+    },
+    {
+      topic: "Will",
+      q: "I think Mia ___ the sixth badge.",
+      options: ["will win", "wins", "won"],
+      answer: 0,
+      why: "A prediction with I think uses will plus the base verb."
+    },
+    {
+      topic: "Past Simple",
+      q: "Last year I ___ to Vale with my family.",
+      options: ["have travelled", "travelled", "travel"],
+      answer: 1,
+      why: "Last year is finished time, so we use the Simple Past: travelled."
+    },
+    {
+      topic: "Superlative",
+      q: "That was the ___ battle of the year.",
+      options: ["worse", "baddest", "worst"],
+      answer: 2,
+      why: "bad, worse, worst. The superlative of bad is the worst."
+    },
+    {
+      topic: "shouldn't",
+      q: "Students ___ run inside the gym.",
+      options: ["should", "must", "shouldn't"],
+      answer: 2,
+      why: "It is a rule against something, so we use shouldn't."
+    }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var overlay   = $("overlay");
+  var panel     = $("panel");
+  var badgesEl  = $("badges");
+  var badgeCount= $("badgeCount");
+  var caseHead  = $("caseHead");
+  var qcount    = $("qcount");
+  var topicEl   = $("topic");
+  var sentence  = $("sentence");
+  var optionsEl = $("options");
+  var feedback  = $("feedback");
+  var hudScore  = $("hudScore");
+  var hudStreak = $("hudStreak");
+  var hudEnergy = $("hudEnergy");
+  var roleLine  = $("roleLine");
+  var soundBtn  = $("sound");
+
+  var state = {
+    index: 0,
+    score: 0,
+    streak: 0,
+    best: 0,
+    badges: 0,
+    energy: 100,
+    locked: true,
+    started: false,
+    sound: true
+  };
+
+  var audio = null;
+  function beep(freq, dur, type, vol){
+    if (!state.sound) return;
+    try{
+      if (!audio){
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audio = new Ctx();
+      }
+      if (audio.state === "suspended") audio.resume();
+      var osc = audio.createOscillator();
+      var gain = audio.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol || 0.06, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + dur);
+    }catch(e){}
+  }
+  function sfxBadge(){ beep(700,0.1,"triangle",0.07); setTimeout(function(){ beep(980,0.16,"triangle",0.06); },100); }
+  function sfxMiss(){ beep(210,0.16,"sawtooth",0.05); }
+  function sfxWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ beep(f,0.16,"triangle",0.06); }, i*130); }); }
+  function sfxLose(){ [392,330,262].forEach(function(f,i){ setTimeout(function(){ beep(f,0.2,"sine",0.06); }, i*160); }); }
+
+  function renderBadges(freshIndex){
+    var html = "";
+    for (var i = 0; i < GYMS.length; i++){
+      var won = i < state.badges;
+      var style = won ? ' style="background:' + GYMS[i].color + '"' : "";
+      var cls = "badge" + (won ? " won" : "");
+      if (won && typeof freshIndex === "number" && i === freshIndex) cls += "";
+      html += '<span class="' + cls + '"' + style + ' title="' + GYMS[i].name + ' gym">' +
+        (won ? GYMS[i].emoji : "·") + '</span>';
+    }
+    badgesEl.innerHTML = html;
+    badgeCount.textContent = state.badges + " / 6 badges";
+    if (state.badges === 0) caseHead.textContent = "Empty";
+    else if (state.badges < GYMS.length) caseHead.textContent = GYMS[state.badges - 1].name + " earned";
+    else caseHead.textContent = "All six badges";
+  }
+
+  function updateHud(){
+    hudScore.textContent = state.score;
+    hudStreak.textContent = state.best;
+    hudEnergy.textContent = state.energy;
+  }
+
+  function showStart(){
+    overlay.classList.remove("hide");
+    var inner = '<div class="medal">🏟️</div>';
+    inner += '<h2>Six gyms, six badges</h2>';
+    inner += '<p>Answer ten questions from the final exam. Each correct answer wins a badge for the case. Six badges make Mia the champion of Vale.</p>';
+    inner += '<button class="bigbtn" type="button" id="go">Start the challenge</button>';
+    panel.innerHTML = inner;
+    $("go").addEventListener("click", startGame);
+  }
+
+  function startGame(){
+    state = {
+      index: 0, score: 0, streak: 0, best: 0, badges: 0,
+      energy: 100, locked: false, started: true, sound: state.sound
+    };
+    overlay.classList.add("hide");
+    renderBadges();
+    updateHud();
+    renderQuestion();
+    beep(540,0.1,"triangle",0.06);
+  }
+
+  function renderQuestion(){
+    var item = QUESTIONS[state.index];
+    state.locked = false;
+    qcount.textContent = "Question " + (state.index + 1) + " of " + QUESTIONS.length;
+    topicEl.textContent = item.topic;
+    sentence.innerHTML = item.q.replace("___", "<b></b>");
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    optionsEl.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    item.options.forEach(function(text, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("data-i", i);
+      btn.innerHTML = '<span class="tag">' + letters[i] + '</span><span>' + text + '</span>';
+      btn.addEventListener("click", function(){ pick(i, btn); });
+      optionsEl.appendChild(btn);
+    });
+    roleLine.textContent = "Gym " + Math.min(state.badges + 1, 6) + ": " + GYMS[Math.min(state.badges, 5)].name + " is next.";
+  }
+
+  function pick(choice, btn){
+    if (state.locked) return;
+    state.locked = true;
+    var item = QUESTIONS[state.index];
+    var right = choice === item.answer;
+    var all = optionsEl.querySelectorAll(".opt");
+    for (var i = 0; i < all.length; i++){
+      all[i].setAttribute("disabled", "disabled");
+      if (parseInt(all[i].getAttribute("data-i"), 10) === item.answer){
+        all[i].classList.add("correct");
+      }
+    }
+
+    if (right){
+      state.score++;
+      state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+      feedback.className = "feedback show ok";
+      if (state.badges < GYMS.length){
+        var gym = GYMS[state.badges];
+        state.badges++;
+        renderBadges(state.badges - 1);
+        sfxBadge();
+        feedback.innerHTML = '<span class="fbhead">Badge won: ' + gym.name + ' gym.</span>' + item.why;
+      } else {
+        feedback.innerHTML = '<span class="fbhead">Correct. The case is full, this one is for the trophy.</span>' + item.why;
+        sfxBadge();
+      }
+    } else {
+      state.streak = 0;
+      btn.classList.add("wrong");
+      state.energy = Math.max(0, state.energy - 15);
+      sfxMiss();
+      feedback.className = "feedback show no";
+      feedback.innerHTML = '<span class="fbhead">Not this time. Mia is tired, minus 15 energy.</span>' + item.why;
+    }
+
+    updateHud();
+
+    setTimeout(function(){
+      if (state.index >= QUESTIONS.length - 1){
+        finish();
+      } else {
+        state.index++;
+        renderQuestion();
+      }
+    }, 1450);
+  }
+
+  function finish(){
+    overlay.classList.remove("hide");
+    var perfect = state.score === QUESTIONS.length;
+    var champion = state.badges === GYMS.length;
+    var medal, title, line;
+
+    if (perfect){
+      medal = "🏆";
+      title = "Vale Champion";
+      line = "Ten correct answers. Mia walks out of the last gym with a full case and a clean record.";
+    } else if (champion){
+      medal = "🥇";
+      title = "Champion of Vale";
+      line = "All six badges are yours. Review the one or two misses before the exam.";
+    } else if (state.badges >= 4){
+      medal = "🎖️";
+      title = "Four badges in the case";
+      line = "Two gyms are still waiting. Look at the review notes and try again.";
+    } else if (state.badges >= 2){
+      medal = "🎒";
+      title = "A good start";
+      line = "Mia has some badges. Read the notes under each answer and go back to the gyms.";
+    } else {
+      medal = "🌱";
+      title = "The journey starts here";
+      line = "Every gym leader was faster today. Read the notes and play again.";
+    }
+
+    var inner = '<div class="medal">' + medal + '</div>';
+    inner += '<h2>' + title + '</h2>';
+    inner += '<p>' + line + '</p>';
+    inner += '<div class="badges">';
+    for (var i = 0; i < GYMS.length; i++){
+      var won = i < state.badges;
+      var style = won ? ' style="background:' + GYMS[i].color + '"' : "";
+      inner += '<span class="badge' + (won ? " won" : "") + '"' + style + '>' + (won ? GYMS[i].emoji : "·") + '</span>';
+    }
+    inner += '</div>';
+    inner += '<div class="stats">' +
+      '<span><b>' + state.score + "/" + QUESTIONS.length + '</b>correct</span>' +
+      '<span><b>' + state.best + '</b>best streak</span>' +
+      '</div>';
+    inner += '<button class="bigbtn" type="button" id="again">Play again</button>';
+    panel.innerHTML = inner;
+    $("again").addEventListener("click", showStart);
+
+    if (champion) sfxWin(); else sfxLose();
+  }
+
+  soundBtn.addEventListener("click", function(){
+    state.sound = !state.sound;
+    soundBtn.textContent = state.sound ? "🔊" : "🔇";
+    soundBtn.setAttribute("aria-label", state.sound ? "Turn sound off" : "Turn sound on");
+    if (state.sound) beep(600,0.08,"triangle",0.05);
+  });
+
+  renderBadges();
+  showStart();
+})();
+</script>
+</body>
+</html>
