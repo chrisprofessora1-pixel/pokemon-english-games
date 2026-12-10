@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym Challenge: Final Exam Review</title>
+<title>Time Trainer: Past or Perfect</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -318,7 +318,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><span class="kicker">Vale region</span>Gym Challenge</h1>
+    <h1><span class="kicker">Simple Past or Present Perfect</span>Time Trainer: Past or Perfect</h1>
     <button class="iconbtn" id="sound" type="button" aria-label="Turn sound on or off">🔊</button>
   </header>
 
@@ -340,7 +340,7 @@
   <section class="card">
     <div class="qrow">
       <span id="qcount">Question 1 of 10</span>
-      <span class="unit" id="topic">Comparative</span>
+      <span class="unit" id="topic">Simple Past</span>
     </div>
     <p class="sentence" id="sentence">Press Start to walk into the first gym.</p>
     <div class="options" id="options"></div>
@@ -373,74 +373,74 @@
 
   var QUESTIONS = [
     {
-      topic: "Comparative",
-      q: "Pikachu is ___ than Squirtle.",
-      options: ["faster", "fastest", "more fast"],
+      topic: "Simple Past",
+      q: "I ___ a Charmander in the forest last week.",
+      options: ["saw", "have seen", "see"],
       answer: 0,
-      why: "Short adjectives take er in the comparative: faster than."
-    },
-    {
-      topic: "Superlative",
-      q: "Golem is the ___ Pokemon in the region.",
-      options: ["bigger", "most big", "biggest"],
-      answer: 2,
-      why: "Big doubles the final consonant and takes est: the biggest."
+      why: "Last week is finished time. When we say when, we use the Simple Past: saw."
     },
     {
       topic: "Present Perfect",
       q: "Mia ___ three badges since January.",
       options: ["has won", "won", "wins"],
       answer: 0,
-      why: "since marks the start and the action still counts now, so we use has won."
+      why: "Since January is a period that continues now, and we do not say when. Present Perfect: has won."
     },
     {
-      topic: "should",
-      q: "You look tired. You ___ rest before the final battle.",
-      options: ["should", "shouldn't", "mustn't"],
+      topic: "Simple Past",
+      q: "They ___ the final battle on TV last Saturday.",
+      options: ["didn't see", "haven't seen", "don't see"],
       answer: 0,
-      why: "should gives advice. Your friend thinks rest is a good idea."
+      why: "Last Saturday is finished time, so the Simple Past negative: didn't see."
     },
     {
-      topic: "mustn't",
-      q: "You ___ hurt wild Pokemon. It is forbidden.",
-      options: ["don't have to", "mustn't", "should"],
-      answer: 1,
-      why: "mustn't means it is not allowed. Forbidden is a strong rule."
-    },
-    {
-      topic: "Be going to",
-      q: "They ___ travel to Vale next Saturday. The tickets are already bought.",
-      options: ["will", "went", "are going to"],
-      answer: 2,
-      why: "The plan is ready and the tickets are bought, so we use are going to."
-    },
-    {
-      topic: "Will",
-      q: "I think Mia ___ the sixth badge.",
-      options: ["will win", "wins", "won"],
+      topic: "Present Perfect",
+      q: "___ you ever caught a shiny Pokemon?",
+      options: ["Have", "Did", "Do"],
       answer: 0,
-      why: "A prediction with I think uses will plus the base verb."
+      why: "Ever is about your whole life, with no date. Present Perfect: Have you ever caught."
     },
     {
-      topic: "Past Simple",
-      q: "Last year I ___ to Vale with my family.",
-      options: ["have travelled", "travelled", "travel"],
-      answer: 1,
-      why: "Last year is finished time, so we use the Simple Past: travelled."
+      topic: "Present Perfect",
+      q: "She ___ her homework yet.",
+      options: ["hasn't finished", "didn't finish", "doesn't finish"],
+      answer: 0,
+      why: "Yet means until now, with no date. Present Perfect negative: hasn't finished."
     },
     {
-      topic: "Superlative",
-      q: "That was the ___ battle of the year.",
-      options: ["worse", "baddest", "worst"],
-      answer: 2,
-      why: "bad, worse, worst. The superlative of bad is the worst."
+      topic: "Simple Past",
+      q: "We ___ to Vale two years ago.",
+      options: ["moved", "have moved", "move"],
+      answer: 0,
+      why: "Two years ago is finished time. When we say when, we use the Simple Past: moved."
     },
     {
-      topic: "shouldn't",
-      q: "Students ___ run inside the gym.",
-      options: ["should", "must", "shouldn't"],
-      answer: 2,
-      why: "It is a rule against something, so we use shouldn't."
+      topic: "Present Perfect",
+      q: "He ___ a trainer since 2021.",
+      options: ["has been", "was", "is"],
+      answer: 0,
+      why: "Since 2021 starts in the past and continues now. Present Perfect: has been."
+    },
+    {
+      topic: "Simple Past",
+      q: "___ you see the battle yesterday?",
+      options: ["Did", "Have", "Do"],
+      answer: 0,
+      why: "Yesterday is finished time. We ask with Did: Did you see."
+    },
+    {
+      topic: "Present Perfect",
+      q: "I ___ that movie three times. I love it.",
+      options: ["have seen", "saw", "see"],
+      answer: 0,
+      why: "Three times is a life experience, with no date. Present Perfect: have seen."
+    },
+    {
+      topic: "Simple Past",
+      q: "Golem ___ down after the last attack on Monday.",
+      options: ["fell", "has fallen", "falls"],
+      answer: 0,
+      why: "On Monday is finished time. Simple Past: fell."
     }
   ];
 
@@ -501,13 +501,27 @@
   function sfxWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ beep(f,0.16,"triangle",0.06); }, i*130); }); }
   function sfxLose(){ [392,330,262].forEach(function(f,i){ setTimeout(function(){ beep(f,0.2,"sine",0.06); }, i*160); }); }
 
+  /* The correct option is always the first one in the source list.
+     We shuffle the display order so the game cannot be beaten by
+     tapping the top button ten times. */
+  function shuffledOrder(n){
+    var order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    for (var j = n - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = order[j];
+      order[j] = order[k];
+      order[k] = tmp;
+    }
+    return order;
+  }
+
   function renderBadges(freshIndex){
     var html = "";
     for (var i = 0; i < GYMS.length; i++){
       var won = i < state.badges;
       var style = won ? ' style="background:' + GYMS[i].color + '"' : "";
       var cls = "badge" + (won ? " won" : "");
-      if (won && typeof freshIndex === "number" && i === freshIndex) cls += "";
       html += '<span class="' + cls + '"' + style + ' title="' + GYMS[i].name + ' gym">' +
         (won ? GYMS[i].emoji : "·") + '</span>';
     }
@@ -526,9 +540,9 @@
 
   function showStart(){
     overlay.classList.remove("hide");
-    var inner = '<div class="medal">🏟️</div>';
-    inner += '<h2>Six gyms, six badges</h2>';
-    inner += '<p>Answer ten questions from the final exam. Each correct answer wins a badge for the case. Six badges make Mia the champion of Vale.</p>';
+    var inner = '<div class="medal">⏳</div>';
+    inner += '<h2>Past or Perfect?</h2>';
+    inner += '<p>Ten questions about time words. Last week and yesterday take the Simple Past. Since, yet and ever take the Present Perfect. Each correct answer is one badge.</p>';
     inner += '<button class="bigbtn" type="button" id="go">Start the challenge</button>';
     panel.innerHTML = inner;
     $("go").addEventListener("click", startGame);
@@ -555,14 +569,15 @@
     feedback.className = "feedback";
     feedback.textContent = "";
     optionsEl.innerHTML = "";
-    var letters = ["A","B","C","D"];
-    item.options.forEach(function(text, i){
+    var letters = ["A","B","C"];
+    var order = shuffledOrder(item.options.length);
+    order.forEach(function(original, pos){
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt";
-      btn.setAttribute("data-i", i);
-      btn.innerHTML = '<span class="tag">' + letters[i] + '</span><span>' + text + '</span>';
-      btn.addEventListener("click", function(){ pick(i, btn); });
+      btn.setAttribute("data-i", original);
+      btn.innerHTML = '<span class="tag">' + letters[pos] + '</span><span>' + item.options[original] + '</span>';
+      btn.addEventListener("click", function(){ pick(original, btn); });
       optionsEl.appendChild(btn);
     });
     roleLine.textContent = "Gym " + Math.min(state.badges + 1, 6) + ": " + GYMS[Math.min(state.badges, 5)].name + " is next.";
@@ -626,19 +641,19 @@
     if (perfect){
       medal = "🏆";
       title = "Vale Champion";
-      line = "Ten correct answers. Mia walks out of the last gym with a full case and a clean record.";
+      line = "Ten correct answers. Mia knows exactly when to use each tense.";
     } else if (champion){
       medal = "🥇";
       title = "Champion of Vale";
-      line = "All six badges are yours. Review the one or two misses before the exam.";
+      line = "All six badges are yours. Read the one or two notes again before the exam.";
     } else if (state.badges >= 4){
       medal = "🎖️";
       title = "Four badges in the case";
-      line = "Two gyms are still waiting. Look at the review notes and try again.";
+      line = "Two gyms are still waiting. Look at the time words and try again.";
     } else if (state.badges >= 2){
       medal = "🎒";
       title = "A good start";
-      line = "Mia has some badges. Read the notes under each answer and go back to the gyms.";
+      line = "Mia has some badges. Read the note under each answer and go back to the gyms.";
     } else {
       medal = "🌱";
       title = "The journey starts here";
