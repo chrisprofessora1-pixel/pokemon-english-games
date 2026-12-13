@@ -300,7 +300,7 @@
 
     <div class="brief">
       <span class="ico" aria-hidden="true">🎮</span>
-      <div>Read the question and choose the correct answer. <b>Every 2 correct answers wins 1 gym badge.</b> There are 14 questions and 7 badges. Ready, trainer?</div>
+      <div>Read the question and choose the correct answer. <b>Every 2 correct answers wins 1 gym badge.</b> There are 20 questions and 7 badges. Ready, trainer?</div>
     </div>
 
     <div class="review">
@@ -330,7 +330,7 @@
   <section id="screen-game" class="screen" hidden>
     <div class="hud">
       <div class="hud-top">
-        <span class="chip" id="qCount">Question 1 / 14</span>
+        <span class="chip" id="qCount">Question 1 / 20</span>
         <span class="chip gold" id="scoreChip">⚡ 0 correct</span>
         <span class="spacer"></span>
         <button class="icon-btn" id="muteBtn" type="button" aria-label="Turn sound off" title="Sound on">🔊</button>
@@ -484,6 +484,42 @@
       opts:["saw","see","seen","have saw"],
       a:2,
       why:"No date here, it is a life experience. Present Perfect: have never seen. Compare: I saw Mewtwo yesterday."
+    },
+    {
+      q:"___ a gym badge before?",
+      opts:["Have you ever won","Did you ever won","Have you ever win","Did you ever winning"],
+      a:0,
+      why:"'Ever' asks about experience in your life, with no date. Present Perfect: have you ever won. The participle of win is won."
+    },
+    {
+      q:"Gary has never ___ a battle against Ash.",
+      opts:["win","won","wins","winning"],
+      a:1,
+      why:"'Never' talks about all his life, with no date. Present Perfect: has never won."
+    },
+    {
+      q:"We ___ the Pokémon Center two hours ago.",
+      opts:["have visited","visited","visit","have visit"],
+      a:1,
+      why:"'Two hours ago' is a specific date, so we use the Simple Past: visited. The Present Perfect does not go with ago."
+    },
+    {
+      q:"___ a legendary pokémon in the wild?",
+      opts:["Have you ever seen","Did you ever saw","Have you ever see","Did you ever seeing"],
+      a:0,
+      why:"'Ever' plus experience, no date. Present Perfect: have you ever seen. After did we use the base form, never the participle."
+    },
+    {
+      q:"I have never ___ a pokémon at night.",
+      opts:["caught","catch","catches","catching"],
+      a:0,
+      why:"No date, only life experience. Present Perfect: have never caught. Catch is irregular: catch, caught, caught."
+    },
+    {
+      q:"Misty ___ the gym in 2021.",
+      opts:["has left","left","leave","have left"],
+      a:1,
+      why:"'In 2021' is a specific date, so we use the Simple Past: left. Compare: Misty has left the gym. (we do not know when)"
     }
   ];
 
