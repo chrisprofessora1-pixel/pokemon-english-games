@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gym Battle: Simple Past vs Present Perfect</title>
+<style>
+  :root{
+    --ink:#f2f5ff;
+    --muted:#a9b3d6;
+    --line:rgba(255,255,255,.13);
+    --card:rgba(255,255,255,.055);
+    --yellow:#ffcb05;
+    --orange:#ff9f1c;
+    --red:#ff4d5e;
+    --green:#38e08b;
+    --blue:#5b6cff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 12% -12%, rgba(91,108,255,.38), transparent 62%),
+      radial-gradient(820px 520px at 96% 2%, rgba(255,77,94,.22), transparent 58%),
+      radial-gradient(760px 520px at 50% 112%, rgba(255,203,5,.14), transparent 62%),
+      linear-gradient(180deg,#0b1130 0%,#080d24 45%,#050713 100%);
+    min-height:100vh;
+    min-height:100dvh;
+    padding:14px 12px 36px;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(circle at center, rgba(255,255,255,.055) 1.4px, transparent 1.8px);
+    background-size:26px 26px;
+    opacity:.55;
+  }
+  [hidden]{display:none!important}
+  .wrap{position:relative;z-index:1;width:100%;max-width:880px;margin:0 auto}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.078), rgba(255,255,255,.032));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:clamp(16px, 3.6vw, 28px);
+    box-shadow:0 26px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .screen{animation:fadeUp .3s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{
+    display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--yellow);font-weight:800;margin:0 0 6px;
+  }
+  h1{
+    font-size:clamp(1.75rem, 5.4vw, 2.6rem);
+    line-height:1.03;margin:.15rem 0 .45rem;letter-spacing:-.02em;font-weight:900;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg,#ffd83d,#ff9f1c);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin:0;color:var(--muted);font-size:clamp(.95rem,2.4vw,1.08rem);line-height:1.45}
+  .top{display:flex;align-items:center;gap:14px}
+  .ball{width:54px;height:54px;flex:0 0 54px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(255,77,94,.35))}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+
+  .brief{
+    display:flex;gap:10px;align-items:flex-start;
+    margin:18px 0 4px;padding:13px 14px;border-radius:14px;
+    background:rgba(91,108,255,.12);border:1px solid rgba(91,108,255,.35);
+    font-size:.92rem;line-height:1.5;color:#dfe5ff;
+  }
+  .brief .ico{font-size:1.1rem;line-height:1.3}
+  .brief b{color:#fff}
+
+  .review{display:grid;gap:12px;grid-template-columns:1fr;margin:16px 0 6px}
+  @media (min-width:700px){ .review{grid-template-columns:1fr 1fr} }
+  .rule{
+    border-radius:16px;padding:14px 15px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+  }
+  .rule.past{border-top:3px solid var(--yellow)}
+  .rule.perfect{border-top:3px solid var(--green)}
+  .rule h3{margin:0 0 7px;font-size:.98rem;font-weight:800;display:flex;gap:7px;align-items:center}
+  .rule p{margin:0 0 10px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+  .rule p b{color:#e8ecff}
+  .ex{
+    display:block;font-size:.9rem;font-weight:700;color:#fff;line-height:1.4;
+    background:rgba(0,0,0,.26);border-radius:10px;padding:8px 10px;margin-top:6px;
+    border-left:3px solid rgba(255,255,255,.18);
+  }
+  .rule.past .ex{border-left-color:var(--yellow)}
+  .rule.perfect .ex{border-left-color:var(--green)}
+  .ex em{font-style:normal;color:var(--yellow)}
+  .rule.perfect .ex em{color:var(--green)}
+  .together{
+    margin:4px 0 0;font-size:.86rem;line-height:1.5;color:var(--muted);
+    padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px dashed var(--line);
+  }
+  .together b{color:#fff}
+  .together span{white-space:nowrap}
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;
+    font-size:1rem;border-radius:14px;padding:15px 20px;min-height:56px;
+    transition:transform .12s ease, filter .18s ease;letter-spacing:.01em;
+  }
+  .btn.block{width:100%;margin-top:16px}
+  .btn.primary{
+    background:linear-gradient(180deg,#ffd83d,#ffb200);color:#241a00;
+    box-shadow:0 12px 26px rgba(255,183,0,.28), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.primary:active{transform:translateY(1px) scale(.995)}
+  .btn.next{
+    background:linear-gradient(180deg,#6a7bff,#4453e6);color:#fff;
+    box-shadow:0 10px 22px rgba(80,100,255,.3);width:100%;margin-top:12px;
+  }
+  .btn.next:hover{filter:brightness(1.08)}
+  .btn:focus-visible{outline:3px solid #9fb0ff;outline-offset:2px}
+
+  /* ---------- HUD ---------- */
+  .hud{margin-bottom:12px}
+  .hud-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);
+    font-size:.8rem;font-weight:800;color:#dfe5ff;white-space:nowrap;
+  }
+  .chip.gold{color:#ffe27a;border-color:rgba(255,203,5,.35);background:rgba(255,203,5,.1)}
+  .hud-top .spacer{flex:1 1 0}
+  .icon-btn{
+    width:38px;height:38px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(255,255,255,.06);color:#fff;font-size:1rem;cursor:pointer;
+    display:grid;place-items:center;padding:0;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.12)}
+  .progress{height:9px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:11px 0 10px}
+  #progressFill{
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#ffcb05,#ff9f1c);
+    transition:width .38s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 12px rgba(255,203,5,.5);
+  }
+  .badges{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .badges-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .badge{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;
+    background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.13);
+    filter:grayscale(1);opacity:.4;transition:filter .3s, opacity .3s, transform .3s, box-shadow .3s, border-color .3s;
+  }
+  @media (max-width:400px){
+    .badge{width:32px;height:32px;font-size:15px}
+    .badges{gap:6px}
+  }
+  @media (max-width:379px){
+    #badges .badges-label{flex:0 0 100%;margin:0 0 2px}
+  }
+  .badge.earned{
+    filter:none;opacity:1;border-color:#ffe27a;
+    background:radial-gradient(circle at 32% 26%, #fff3b8, #ffcb05 58%, #d29b00);
+    box-shadow:0 0 0 3px rgba(255,203,5,.16), 0 6px 16px rgba(255,183,0,.4);
+  }
+  .badge.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+  /* ---------- Question ---------- */
+  .foe{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;
+    background:rgba(0,0,0,.24);border:1px solid var(--line);margin-bottom:16px;
+  }
+  .foe-sprite{
+    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font-size:28px;
+    border-radius:13px;border:1px solid var(--line);
+    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), rgba(255,255,255,.04));
+  }
+  .foe-gym{font-weight:800;font-size:.95rem;line-height:1.2}
+  .foe-leader{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .hit{animation:hit .42s ease}
+  @keyframes hit{
+    0%,100%{transform:translateX(0) rotate(0)}
+    20%{transform:translateX(-6px) rotate(-7deg)}
+    40%{transform:translateX(6px) rotate(7deg)}
+    60%{transform:translateX(-4px) rotate(-4deg)}
+    80%{transform:translateX(3px) rotate(2deg)}
+  }
+  .shake{animation:shake .36s ease}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-7px)}
+    50%{transform:translateX(7px)}
+    75%{transform:translateX(-4px)}
+  }
+  .question{
+    font-size:clamp(1.15rem, 3.5vw, 1.45rem);
+    font-weight:800;line-height:1.5;margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .gap{
+    display:inline-block;min-width:64px;height:1.02em;vertical-align:-.14em;
+    border-bottom:3px solid var(--yellow);border-radius:2px;
+    background:linear-gradient(180deg,transparent,rgba(255,203,5,.1));
+  }
+  .options{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:660px){ .options{grid-template-columns:1fr 1fr} }
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:13px 14px;min-height:62px;border-radius:14px;
+    border:1.5px solid var(--line);background:rgba(255,255,255,.05);
+    color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.3;
+    cursor:pointer;transition:background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .opt:hover:not(:disabled){background:rgba(255,255,255,.11);border-color:rgba(255,203,5,.5);transform:translateY(-1px)}
+  .opt:active:not(:disabled){transform:scale(.99)}
+  .opt:focus-visible{outline:3px solid #9fb0ff;outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .key{
+    flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;
+    font-size:.78rem;font-weight:800;background:rgba(255,255,255,.1);color:var(--muted);
+  }
+  .opt.correct{border-color:var(--green);background:rgba(56,224,139,.16);box-shadow:0 0 0 3px rgba(56,224,139,.12)}
+  .opt.correct .key{background:var(--green);color:#02220f}
+  .opt.wrong{border-color:var(--red);background:rgba(255,77,94,.15)}
+  .opt.wrong .key{background:var(--red);color:#2a0004}
+  .opt.dim{opacity:.55}
+
+  .feedback{margin-top:14px;border-radius:16px;padding:14px 15px;border:1px solid;animation:pop .28s ease}
+  .feedback.good{background:rgba(56,224,139,.11);border-color:rgba(56,224,139,.5)}
+  .feedback.bad{background:rgba(255,77,94,.11);border-color:rgba(255,77,94,.5)}
+  .fb-head{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.04rem;margin-bottom:5px}
+  .fb-head .ico{font-size:1.2rem}
+  .feedback.good .fb-head{color:#7bf3b4}
+  .feedback.bad .fb-head{color:#ff9aa4}
+  .fb-text{margin:0;font-size:.93rem;line-height:1.55;color:#e7ebff}
+  .fb-text b{
+    color:#fff;font-weight:800;text-decoration:underline;
+    text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.45);
+    text-underline-offset:3px;
+  }
+  .fb-badge{
+    display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+    padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;
+    background:rgba(255,203,5,.16);border:1px solid rgba(255,203,5,.5);color:#ffe27a;
+    animation:pop .45s cubic-bezier(.2,1.5,.4,1);
+  }
+
+  /* ---------- End ---------- */
+  .end{text-align:center}
+  .medal{font-size:4rem;line-height:1;margin-bottom:6px;animation:float 3.6s ease-in-out infinite}
+  .end h2{margin:.1rem 0 8px;font-size:clamp(1.5rem,4.6vw,2.1rem);letter-spacing:-.01em}
+  .scoreline{font-size:clamp(2.6rem,10vw,3.6rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+  .scoreline .of{font-size:.45em;color:var(--muted);font-weight:800;margin-left:2px}
+  .pct{margin:6px 0 14px;color:var(--muted);font-weight:700;font-size:.92rem}
+  .end .badges{justify-content:center;margin-bottom:14px}
+  .end .badges-label{flex:0 0 100%;text-align:center;margin:0 0 6px}
+  .end-msg{font-size:1rem;line-height:1.55;color:#e7ebff;margin:0 auto 16px;max-width:46ch}
+  .rule-mini{
+    text-align:left;display:grid;gap:8px;margin:0 0 6px;
+    padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    font-size:.88rem;line-height:1.45;color:var(--muted);
+  }
+  .rule-mini strong{color:#fff}
+
+  #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+  .confetti{
+    position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;
+    animation:fall 1.25s ease-in forwards;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0);opacity:1}
+    100%{transform:translateY(80vh) rotate(620deg);opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  }
+  .footnote{text-align:center;color:rgba(169,179,214,.65);font-size:.76rem;margin:14px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="screen-start" class="screen card">
+    <div class="top">
+      <svg class="ball" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#f4f6ff"/>
+        <path d="M4 50 A46 46 0 0 1 96 50 Z" fill="#ee1515"/>
+        <rect x="4" y="45" width="92" height="10" fill="#12142c"/>
+        <circle cx="50" cy="50" r="15" fill="#12142c"/>
+        <circle cx="50" cy="50" r="8.5" fill="#f4f6ff"/>
+      </svg>
+      <div>
+        <p class="kicker">Pokémon Grammar Gym</p>
+        <h1>Gym <span class="accent">Battle</span></h1>
+        <p class="sub">Simple Past vs Present Perfect</p>
+      </div>
+    </div>
+
+    <div class="brief">
+      <span class="ico" aria-hidden="true">🎮</span>
+      <div>Read the question and choose the correct answer. <b>Every 2 correct answers wins 1 gym badge.</b> There are 14 questions and 7 badges. Ready, trainer?</div>
+    </div>
+
+    <div class="review">
+      <div class="rule past">
+        <h3>⏰ Simple Past</h3>
+        <p>Use it with a <b>specific date in the past</b>: yesterday, last week, in 2019, two days ago.</p>
+        <span class="ex">I <em>caught</em> a Charmander yesterday.</span>
+        <span class="ex">We <em>won</em> the battle two days ago.</span>
+      </div>
+      <div class="rule perfect">
+        <h3>✨ Present Perfect</h3>
+        <p>Use it for <b>life experience</b>, with <b>no date</b>. Look for ever, never, since, for.</p>
+        <span class="ex">Have you ever <em>seen</em> a Mewtwo?</span>
+        <span class="ex">I have never <em>lost</em> a gym battle.</span>
+      </div>
+    </div>
+
+    <p class="together">
+      <b>Same idea, two tenses:</b> I <b>saw</b> a Mewtwo yesterday. <span>/</span> I have never <b>seen</b> a Mewtwo.
+    </p>
+
+    <button class="btn primary block" id="startBtn" type="button">Start the battle</button>
+    <p class="footnote">Tip: you can also press keys 1 to 4 and Enter.</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-top">
+        <span class="chip" id="qCount">Question 1 / 14</span>
+        <span class="chip gold" id="scoreChip">⚡ 0 correct</span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="muteBtn" type="button" aria-label="Turn sound off" title="Sound on">🔊</button>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0">
+        <div id="progressFill"></div>
+      </div>
+      <div class="badges" id="badges" aria-label="Gym badges">
+        <span class="badges-label">Badges</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foe">
+        <div class="foe-sprite" id="foeSprite" aria-hidden="true">🪨</div>
+        <div>
+          <div class="foe-gym" id="foeGym">Pewter Gym</div>
+          <div class="foe-leader" id="foeLeader">Gym Leader Brock</div>
+        </div>
+      </div>
+
+      <p class="question" id="questionText"></p>
+      <div class="options" id="options" role="group" aria-labelledby="questionText"></div>
+      <div id="feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen card end" hidden>
+    <div class="medal" id="endMedal" aria-hidden="true">🏆</div>
+    <p class="kicker">Battle Complete</p>
+    <h2 id="endTitle">Champion!</h2>
+    <div class="scoreline"><span id="endScore">0</span><span class="of">/14</span></div>
+    <p class="pct" id="endPct">0% correct</p>
+    <div class="badges" id="endBadges" aria-label="Badges won"></div>
+    <p class="end-msg" id="endMsg"></p>
+    <div class="rule-mini">
+      <div><strong>⏰ A specific date?</strong> Simple Past. (yesterday, last week, in 2019, two days ago)</div>
+      <div><strong>✨ Ever, never, no date?</strong> Present Perfect. (have / has + past participle)</div>
+    </div>
+    <button class="btn primary block" id="againBtn" type="button">Play again</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GYMS = [
+    { gym:"Pewter Gym",      leader:"Gym Leader Brock",    emoji:"🪨" },
+    { gym:"Cerulean Gym",    leader:"Gym Leader Misty",    emoji:"💧" },
+    { gym:"Vermilion Gym",   leader:"Gym Leader Lt. Surge",emoji:"⚡" },
+    { gym:"Celadon Gym",     leader:"Gym Leader Erika",    emoji:"🌿" },
+    { gym:"Fuchsia Gym",     leader:"Gym Leader Koga",     emoji:"🥋" },
+    { gym:"Saffron Gym",     leader:"Gym Leader Sabrina",  emoji:"🔮" },
+    { gym:"Cinnabar Gym",    leader:"Gym Leader Blaine",   emoji:"🔥" }
+  ];
+
+  var BADGES = [
+    { name:"Boulder",  emoji:"🪨" },
+    { name:"Cascade",  emoji:"💧" },
+    { name:"Thunder",  emoji:"⚡" },
+    { name:"Rainbow",  emoji:"🌈" },
+    { name:"Soul",     emoji:"💜" },
+    { name:"Marsh",    emoji:"👻" },
+    { name:"Volcano",  emoji:"🔥" }
+  ];
+
+  var QUESTIONS = [
+    {
+      q:"___ a Pikachu?",
+      opts:["Have you ever caught","Did you ever caught","Have you ever catch","Did you ever catching"],
+      a:0,
+      why:"'Ever' asks about experience in your life, with no date. Present Perfect: have / has + past participle. So we say: Have you ever caught a Pikachu?"
+    },
+    {
+      q:"___ a Charizard in a gym battle?",
+      opts:["Have you ever saw","Did you ever saw","Have you ever seen","Did you ever seen"],
+      a:2,
+      why:"'Ever' asks about life experience, so we use the Present Perfect: have you ever seen. 'Saw' is Simple Past and it needs a specific date."
+    },
+    {
+      q:"___ to Professor Oak about your Pokémon?",
+      opts:["Did you ever talked","Have you ever talked","Have you ever talk","Did you ever talking"],
+      a:1,
+      why:"No date, just experience. After have / has we use the past participle: have you ever talked. Never use 'did' with the participle."
+    },
+    {
+      q:"___ a real gym battle?",
+      opts:["Have you ever won","Have you ever win","Did you ever won","Did you ever winning"],
+      a:0,
+      why:"Ever plus experience, no date. Present Perfect: have you ever won. The participle of win is won."
+    },
+    {
+      q:"I have never ___ afraid of a Gyarados.",
+      opts:["be","was","been","being"],
+      a:2,
+      why:"'Never' talks about all your life, with no date. Present Perfect: have never been. Be is irregular: be, was, been."
+    },
+    {
+      q:"She has never ___ a gym battle.",
+      opts:["lose","loses","lost","was losing"],
+      a:2,
+      why:"Never plus life experience, no date. Present Perfect: has never lost."
+    },
+    {
+      q:"We have never ___ a badge at this gym.",
+      opts:["winned","won","win","have won"],
+      a:1,
+      why:"Never plus experience, no date. Present Perfect: have never won. Win is irregular: win, won, won."
+    },
+    {
+      q:"My Pokémon has never ___ into a Charizard.",
+      opts:["evolve","evolving","evolved","was evolving"],
+      a:2,
+      why:"Never plus experience, no date. Present Perfect: has never evolved."
+    },
+    {
+      q:"I ___ a Charmander yesterday.",
+      opts:["have caught","caught","catch","have catch"],
+      a:1,
+      why:"'Yesterday' is a specific date, so we use the Simple Past: caught. The Present Perfect does not go with a finished date like yesterday."
+    },
+    {
+      q:"Professor Oak ___ me a Pikachu last year.",
+      opts:["has given","gave","give","has give"],
+      a:1,
+      why:"'Last year' is a specific date, so we use the Simple Past: gave."
+    },
+    {
+      q:"We ___ our first gym battle two days ago.",
+      opts:["have won","has won","won","win"],
+      a:2,
+      why:"'Two days ago' is a specific date, so we use the Simple Past: won."
+    },
+    {
+      q:"Ash ___ a Charizard in 2019.",
+      opts:["has evolved","evolve","evolved","have evolved"],
+      a:2,
+      why:"'In 2019' is a specific date, so we use the Simple Past: evolved."
+    },
+    {
+      q:"I ___ a Mewtwo yesterday. It was amazing!",
+      opts:["have seen","saw","see","was see"],
+      a:1,
+      why:"'Yesterday' is a specific date, so we use the Simple Past: saw. Compare: I have never seen a Mewtwo."
+    },
+    {
+      q:"I have never ___ a Mewtwo in my life.",
+      opts:["saw","see","seen","have saw"],
+      a:2,
+      why:"No date here, it is a life experience. Present Perfect: have never seen. Compare: I saw a Mewtwo yesterday."
+    }
+  ];
+
+  var TOTAL = QUESTIONS.length;
+  var MAX_BADGES = BADGES.length;
+
+  var state = {
+    idx: 0,
+    correct: 0,
+    answered: false,
+    shuffled: [],
+    muted: false
+  };
+
+  var el = {
+    start: document.getElementById("screen-start"),
+    game: document.getElementById("screen-game"),
+    end: document.getElementById("screen-end"),
+    startBtn: document.getElementById("startBtn"),
+    againBtn: document.getElementById("againBtn"),
+    muteBtn: document.getElementById("muteBtn"),
+    qCount: document.getElementById("qCount"),
+    scoreChip: document.getElementById("scoreChip"),
+    progressFill: document.getElementById("progressFill"),
+    progressBar: document.querySelector(".progress"),
+    badges: document.getElementById("badges"),
+    foeSprite: document.getElementById("foeSprite"),
+    foeGym: document.getElementById("foeGym"),
+    foeLeader: document.getElementById("foeLeader"),
+    question: document.getElementById("questionText"),
+    options: document.getElementById("options"),
+    feedback: document.getElementById("feedback"),
+    endBadges: document.getElementById("endBadges"),
+    endScore: document.getElementById("endScore"),
+    endPct: document.getElementById("endPct"),
+    endTitle: document.getElementById("endTitle"),
+    endMsg: document.getElementById("endMsg"),
+    endMedal: document.getElementById("endMedal"),
+    fx: document.getElementById("fx")
+  };
+
+  /* ---------- audio ---------- */
+  var audioCtx = null;
+  function tone(freq, dur, type, vol, delay){
+    if (state.muted) return;
+    try {
+      /* only start audio inside a real user gesture, so no browser warning */
+      if (navigator.userActivation && !navigator.userActivation.isActive) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t0 = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = type || "square";
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(vol || 0.05, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) { /* audio is optional */ }
+  }
+  function soundCorrect(){ tone(660, 0.12, "square", 0.045, 0); tone(880, 0.16, "square", 0.045, 0.1); }
+  function soundWrong(){ tone(200, 0.18, "sawtooth", 0.04, 0); tone(150, 0.2, "sawtooth", 0.035, 0.12); }
+  function soundBadge(){ tone(880, 0.1, "triangle", 0.05, 0); tone(1175, 0.12, "triangle", 0.05, 0.09); tone(1568, 0.2, "triangle", 0.05, 0.19); }
+
+  /* ---------- helpers ---------- */
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function badgeCount(){
+    return Math.min(MAX_BADGES, Math.floor(state.correct / 2));
+  }
+
+  function show(screen){
+    el.start.hidden = true;
+    el.game.hidden = true;
+    el.end.hidden = true;
+    screen.hidden = false;
+  }
+
+  function buildBadgeRow(container, earned, animateLast, labelText){
+    container.innerHTML = "";
+    var label = document.createElement("span");
+    label.className = "badges-label";
+    label.textContent = labelText || "Badges";
+    container.appendChild(label);
+    for (var i = 0; i < BADGES.length; i++) {
+      var b = document.createElement("div");
+      b.className = "badge" + (i < earned ? " earned" : "");
+      b.title = BADGES[i].name + " Badge";
+      b.setAttribute("role", "img");
+      b.setAttribute("aria-label", BADGES[i].name + " Badge" + (i < earned ? ", won" : ", not won"));
+      b.textContent = BADGES[i].emoji;
+      if (animateLast && i === earned - 1) b.classList.add("pop");
+      container.appendChild(b);
+    }
+  }
+
+  function confetti(){
+    var colors = ["#ffcb05","#ff4d5e","#38e08b","#5b6cff","#ff9f1c","#ffffff"];
+    for (var i = 0; i < 20; i++) {
+      var d = document.createElement("i");
+      d.className = "confetti";
+      d.style.left = (6 + Math.random() * 88) + "%";
+      d.style.background = colors[i % colors.length];
+      d.style.animationDelay = (Math.random() * 0.18) + "s";
+      d.style.width = (6 + Math.random() * 6) + "px";
+      el.fx.appendChild(d);
+      (function(node){
+        window.setTimeout(function(){ if (node.parentNode) node.parentNode.removeChild(node); }, 1600);
+      })(d);
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function renderBadges(animateLast){
+    var earned = badgeCount();
+    buildBadgeRow(el.badges, earned, animateLast, "Badges " + earned + "/" + MAX_BADGES);
+  }
+
+  function renderProgress(){
+    var done = state.idx + (state.answered ? 1 : 0);
+    var pct = Math.round((done / TOTAL) * 100);
+    el.progressFill.style.width = pct + "%";
+    el.progressBar.setAttribute("aria-valuenow", String(done));
+    el.qCount.textContent = "Question " + Math.min(state.idx + 1, TOTAL) + " / " + TOTAL;
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[state.idx];
+    var gym = GYMS[Math.min(GYMS.length - 1, Math.floor(state.idx / 2))];
+
+    state.answered = false;
+    el.foeSprite.textContent = gym.emoji;
+    el.foeGym.textContent = gym.gym;
+    el.foeLeader.textContent = gym.leader;
+    el.question.innerHTML = q.q.replace(/___/g, '<span class="gap" aria-label="blank"></span>');
+
+    var opts = state.shuffled[state.idx];
+    el.options.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    for (var i = 0; i < opts.length; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("data-i", String(i));
+
+      var key = document.createElement("span");
+      key.className = "key";
+      key.setAttribute("aria-hidden", "true");
+      key.textContent = letters[i];
+
+      var txt = document.createElement("span");
+      txt.className = "opt-text";
+      txt.textContent = opts[i].text;
+
+      btn.appendChild(key);
+      btn.appendChild(txt);
+      btn.addEventListener("click", onAnswer);
+      el.options.appendChild(btn);
+    }
+
+    el.feedback.innerHTML = "";
+    renderProgress();
+    renderBadges(false);
+  }
+
+  function onAnswer(ev){
+    if (state.answered) return;
+    var btn = ev.currentTarget;
+    var q = QUESTIONS[state.idx];
+    var opts = state.shuffled[state.idx];
+    var picked = parseInt(btn.getAttribute("data-i"), 10);
+    var isRight = opts[picked].ok;
+    var correctText = "";
+
+    state.answered = true;
+    var buttons = el.options.querySelectorAll(".opt");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (opts[i].ok) {
+        buttons[i].classList.add("correct");
+        correctText = opts[i].text;
+      } else if (i === picked) {
+        buttons[i].classList.add("wrong");
+      } else {
+        buttons[i].classList.add("dim");
+      }
+    }
+
+    var before = badgeCount();
+
+    if (isRight) {
+      state.correct++;
+      soundCorrect();
+      el.foeSprite.classList.remove("hit");
+      void el.foeSprite.offsetWidth;
+      el.foeSprite.classList.add("hit");
+    } else {
+      soundWrong();
+      var card = el.game.querySelector(".card");
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+
+    var after = badgeCount();
+    var newBadge = after > before;
+    if (newBadge) {
+      window.setTimeout(function(){ soundBadge(); confetti(); }, 260);
+    }
+
+    var fb = document.createElement("div");
+    fb.className = "feedback " + (isRight ? "good" : "bad");
+
+    var head = document.createElement("div");
+    head.className = "fb-head";
+    head.innerHTML = '<span class="ico" aria-hidden="true">' + (isRight ? "✅" : "❌") + "</span><span>" +
+      (isRight ? "Correct! +1 point" : "Not quite") + "</span>";
+
+    var text = document.createElement("p");
+    text.className = "fb-text";
+    if (isRight) {
+      text.textContent = q.why;
+    } else {
+      var strong = document.createElement("b");
+      strong.textContent = correctText;
+      text.appendChild(document.createTextNode("The answer is "));
+      text.appendChild(strong);
+      text.appendChild(document.createTextNode(". " + q.why));
+    }
+
+    fb.appendChild(head);
+    fb.appendChild(text);
+
+    if (newBadge) {
+      var badgeLine = document.createElement("div");
+      badgeLine.className = "fb-badge";
+      badgeLine.textContent = "🏅 New badge: " + BADGES[after - 1].name + " Badge!";
+      fb.appendChild(badgeLine);
+    }
+
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "btn next";
+    next.id = "nextBtn";
+    next.textContent = (state.idx === TOTAL - 1) ? "See results" : "Next question →";
+    next.addEventListener("click", goNext);
+    fb.appendChild(next);
+
+    el.feedback.innerHTML = "";
+    el.feedback.appendChild(fb);
+
+    el.scoreChip.textContent = "⚡ " + state.correct + " correct";
+    renderProgress();
+    renderBadges(newBadge);
+
+    window.setTimeout(function(){
+      var r = fb.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) {
+        fb.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); }
+    }, 140);
+  }
+
+  function goNext(){
+    if (state.idx >= TOTAL - 1) {
+      finish();
+      return;
+    }
+    state.idx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function finish(){
+    var pct = Math.round((state.correct / TOTAL) * 100);
+    var earned = badgeCount();
+
+    el.endScore.textContent = String(state.correct);
+    el.endPct.textContent = pct + "% correct";
+    buildBadgeRow(el.endBadges, earned, false, "Badges won " + earned + "/" + MAX_BADGES);
+
+    if (state.correct === TOTAL) {
+      el.endMedal.textContent = "🏆";
+      el.endTitle.textContent = "Champion!";
+      el.endMsg.textContent = "Perfect battle. You won all 7 badges and you know exactly when to use each tense. Professor Oak is impressed!";
+    } else if (state.correct >= 12) {
+      el.endMedal.textContent = "🥇";
+      el.endTitle.textContent = "Amazing battle!";
+      el.endMsg.textContent = "You are a strong trainer. You already feel the difference between a specific date and a life experience.";
+    } else if (state.correct >= 9) {
+      el.endMedal.textContent = "🥈";
+      el.endTitle.textContent = "Great battle!";
+      el.endMsg.textContent = "Good control of both tenses. Check the questions you missed and you will be a Champion next time.";
+    } else if (state.correct >= 6) {
+      el.endMedal.textContent = "🥉";
+      el.endTitle.textContent = "Good try, trainer";
+      el.endMsg.textContent = "You are close. Remember: a specific date (yesterday, last week, in 2019) always asks for the Simple Past.";
+    } else {
+      el.endMedal.textContent = "🎒";
+      el.endTitle.textContent = "Keep training";
+      el.endMsg.textContent = "Every trainer starts somewhere. Read the review card again, then play one more time.";
+    }
+
+    if (earned > 0) {
+      window.setTimeout(confetti, 120);
+      soundBadge();
+    }
+
+    show(el.end);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- flow ---------- */
+  function startGame(){
+    state.idx = 0;
+    state.correct = 0;
+    state.answered = false;
+    state.shuffled = QUESTIONS.map(function(q){
+      return q.opts.map(function(text, i){
+        return { text: text, ok: i === q.a };
+      });
+    }).map(shuffle);
+
+    el.scoreChip.textContent = "⚡ 0 correct";
+    el.feedback.innerHTML = "";
+    show(el.game);
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  el.startBtn.addEventListener("click", startGame);
+  el.againBtn.addEventListener("click", startGame);
+
+  el.muteBtn.addEventListener("click", function(){
+    state.muted = !state.muted;
+    el.muteBtn.textContent = state.muted ? "🔇" : "🔊";
+    el.muteBtn.setAttribute("aria-label", state.muted ? "Turn sound on" : "Turn sound off");
+    el.muteBtn.title = state.muted ? "Sound off" : "Sound on";
+    if (!state.muted) tone(660, 0.08, "triangle", 0.04, 0);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (el.game.hidden) return;
+    if (!state.answered) {
+      var n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 4) {
+        var btn = el.options.querySelector('.opt[data-i="' + (n - 1) + '"]');
+        if (btn) { e.preventDefault(); btn.click(); }
+      }
+    } else if (e.key === "Enter") {
+      var next = document.getElementById("nextBtn");
+      if (next) { e.preventDefault(); next.click(); }
+    }
+  });
+
+  /* first paint */
+  state.shuffled = QUESTIONS.map(function(q){
+    return q.opts.map(function(text, i){
+      return { text: text, ok: i === q.a };
+    });
+  }).map(shuffle);
+  buildBadgeRow(el.badges, 0, false);
+  renderProgress();
+  renderQuestion();
+  show(el.start);
+})();
+</script>
+</body>
+</html>
